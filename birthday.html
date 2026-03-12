@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Amina ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:white;
+padding:20px;
+}
+
+/* BUTTON STYLE */
+
+button{
+padding:12px 20px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:8px;
+cursor:pointer;
+background:white;
+color:#ff4b7d;
+transition:0.25s;
+}
+
+button:hover{
+background:#ff4b7d;
+color:white;
+transform:scale(1.05);
+}
+
+button:active{
+background:#ff2f66;
+color:white;
+}
+
+/* MESSAGE STYLE */
+
+.message{
+display:none;
+margin:12px auto;
+padding:14px;
+background:rgba(255,255,255,0.35);
+border-radius:12px;
+max-width:400px;
+font-size:18px;
+font-weight:500;
+color:#2b2b2b;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>👑 Countdown to My Queen's Birthday 👑</h1>
+
+<h2 id="countdown"></h2>
+
+<button id="unlockBtn" disabled onclick="showMessages()">Open Your Surprise 🎁</button>
+
+<p id="lockedText">🔒 Unlocks on March 17</p>
+
+<h2 id="loveLetter"></h2>
+
+<div id="messages"></div>
+
+<button id="nextPage" style="display:none;" onclick="goToQuestion()">One Last Question...</button>
+
+<script>
+
+/* COUNTDOWN (Bangladesh Time) */
+
+var unlockDate = new Date("2026-03-16T18:00:00Z").getTime();
+
+var timer = setInterval(function(){
+
+var now = new Date().getTime();
+
+var distance = unlockDate - now;
+
+var d = Math.floor(distance/(1000*60*60*24));
+var h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var m = Math.floor((distance%(1000*60*60))/(1000*60));
+var s = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+d+"d "+h+"h "+m+"m "+s+"s";
+
+if(distance < 0){
+
+clearInterval(timer);
+
+document.getElementById("countdown").innerHTML="🎉 HAPPY BIRTHDAY 🎉";
+
+document.getElementById("unlockBtn").disabled=false;
+
+document.getElementById("lockedText").innerHTML="Open your surprise!";
+
+}
+
+},1000);
+
+
+/* TYPING LOVE LETTER */
+
+var text = "Happy Birthday ❤️ I hope this small surprise makes you smile today.";
+
+var i = 0;
+
+function typeWriter(){
+
+if (i < text.length){
+
+document.getElementById("loveLetter").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,60);
+
+}
+
+}
+
+
+/* 17 MESSAGES */
+
+var messages = [
+
+"1. Stranger counts??",
+"2. I love whatever is weird in you.",
+"3. Shoutout to my malkin for being born today.",
+"4. Your laugh is my favorite sound.",
+"5. You somehow make every day better.",
+"6. Even your chaos is cute.",
+"7. Talking to you is my favorite part of the day.",
+"8. You make normal moments feel special.",
+"9. I'm lucky to know you.",
+"10. You have the prettiest smile.",
+"11. You make me laugh like an idiot.",
+"12. Even your mood swings are adorable.",
+"13. You turned a stranger into someone important.",
+"14. I love the way you tease me.",
+"15. You make my world brighter.",
+"16. I'm grateful you exist.",
+"17. Happy Birthday to the girl who rules my heart ❤️"
+
+];
+
+var opened = 0;
+
+function showMessages(){
+
+typeWriter();
+
+var container = document.getElementById("messages");
+
+messages.forEach(function(msg,i){
+
+var btn=document.createElement("button");
+
+btn.innerHTML="Open Message "+(i+1);
+
+var div=document.createElement("div");
+
+div.className="message";
+
+btn.onclick=function(){
+
+div.style.display="block";
+
+div.innerHTML=msg;
+
+opened++;
+
+if(opened===17){
+
+document.getElementById("nextPage").style.display="block";
+
+}
+
+};
+
+container.appendChild(btn);
+
+container.appendChild(div);
+
+});
+
+}
+
+
+/* FLOATING HEARTS */
+
+var colors=["❤️","💙","💚","💛","💜","🧡","🤍"];
+
+function createHeart(){
+
+var heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=colors[Math.floor(Math.random()*colors.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,1500);
+
+
+/* FINAL QUESTION PAGE */
+
+function goToQuestion(){
+
+document.body.innerHTML=`
+
+<h1>One Last Question ❤️</h1>
+
+<h2>Do you love me?</h2>
+
+<button onclick="yes()">Yes</button>
+
+<button id="noBtn" onclick="no()">No</button>
+
+<p id="reply"></p>
+
+`;
+
+}
+
+function yes(){
+
+document.getElementById("reply").innerHTML="I knew it 😌❤️";
+
+}
+
+function no(){
+
+document.getElementById("noBtn").innerHTML="Of course";
+
+document.getElementById("reply").innerHTML="Obviously you do 😏";
+
+}
+
+</script>
+
+</body>
+</html>
